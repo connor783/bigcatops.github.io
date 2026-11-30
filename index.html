@@ -44,7 +44,7 @@
         "Operations",
         "Investor readiness",
         "Grant funding",
-        "Strategy and planning",
+        "Strategy and execution",
         "Deep tech",
         "Startups"
       ]
@@ -71,6 +71,68 @@
         "@id": "https://bigcatops.co.uk/#business"
       },
       "inLanguage": "en-GB"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bigcatops.co.uk/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does a project usually start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With a free 30-minute call. If the problem is clear we scope a project from there. If it is not, I run a short fixed-scope review first, so we are not guessing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every engagement is a fixed fee, agreed up front before any work starts. The fee depends on the scope, and I would rather scope it properly on a call than quote a range that turns out to be wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are we deep tech enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Almost certainly. If you are building technology that solves a real problem, you are the kind of company I work with. Most of my work is with science-led companies in quantum, robotics, life sciences and defence, but the operational problems are the same wherever the technology came from: the science is ahead of the commercial story, cash is tight, and everything runs through the founders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need a COO, a chief of staff, or a founder's associate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on what is missing. A COO owns how the company runs and makes the operating decisions. A chief of staff works to you, carries your priorities across the team and keeps things moving. A founder's associate is usually an early-career hire who takes work off your plate without owning it. Most companies at pre-seed and seed need none of them permanently. They need the foundations built once, which is the project work above, and then someone embedded a day a week only if the company keeps outgrowing its process. I will tell you which one you actually need on the call, including when the answer is none of them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are you based, and do you travel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bristol, working with UK teams remotely. I travel for workshops, on-site reviews and anything that works better in a room."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How quickly can you start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually within a few weeks, depending on what is already running. If something is time-critical, such as a grant deadline or a raise in progress, say so on the call and I will tell you honestly whether I can take it on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size of company do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deep tech companies from pre-incorporation to Series A, typically between two and thirty people. Below that there is often not enough to organise; above it you are usually hiring permanently."
+          }
+        }
+      ]
     }
   ]
 }
@@ -84,508 +146,7 @@
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <script>document.documentElement.classList.add('js');</script>
-<style>
-  :root {
-    --bg: #0A1128;
-    --bg-band: #111B3A;
-    --bg-raised: #17224A;
-    --line: #202B52;
-    --text: #EEF1F6;
-    --grey: #8A93A6;
-    --violet: #9201CB;
-    --cyan: #34EDF3;
-    --cerise: #F715AB;
-    --orange: #FF7A00;
-    --lime: #7FFF00;
-    --gradient: linear-gradient(90deg, var(--violet), var(--cyan), var(--cerise));
-    --heading: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --gutter: max(24px, env(safe-area-inset-left));
-    --max: 1080px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--bg); scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--cyan); color: var(--bg); }
-
-  .wrap {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding-left: var(--gutter);
-    padding-right: max(24px, env(safe-area-inset-right));
-  }
-
-  /* Header */
-  .site-header { position: relative; z-index: 2; padding-top: max(28px, env(safe-area-inset-top)); }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-  }
-  .brand span {
-    font-family: var(--heading);
-    font-weight: 700;
-    font-size: 0.95rem;
-    line-height: 1.05;
-    letter-spacing: 0.01em;
-  }
-  .brand small {
-    display: block;
-    font-weight: 600;
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-  }
-
-  /* Hero */
-  .hero {
-    position: relative;
-    overflow-x: clip;
-    overflow-y: visible;
-    min-height: min(88vh, 820px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 96px 0 80px;
-  }
-  .hero .wrap { position: relative; z-index: 1; width: 100%; }
-  /* Large offset mark, placed as on the proposal cover: bleeds off the top, bottom and right */
-  .hero-mark {
-    position: absolute;
-    top: -120px;
-    left: 67%;
-    height: calc(100% + 120px);
-    z-index: 0;
-  }
-  .hero-mark picture, .hero-mark img { display: block; height: 100%; width: auto; }
-  .hero-mark img { transition: filter 0.6s ease; }
-  .hero-mark:hover img, .hero-mark:focus-visible img {
-    filter: drop-shadow(0 0 14px rgba(52, 237, 243, 0.45)) brightness(1.15);
-  }
-  .hero-mark:focus-visible { outline: none; }
-  /* Let clicks reach the mark through the empty parts of the hero and header */
-  .hero .wrap, .site-header, .site-header .wrap { pointer-events: none; }
-  .hero .wrap > *, .site-header .brand { pointer-events: auto; }
-  .eyebrow {
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--grey);
-    margin-bottom: 28px;
-  }
-  h1 {
-    font-family: var(--heading);
-    font-weight: 600;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
-    max-width: 15ch;
-  }
-  h1 .second { color: var(--grey); }
-  .hero-rule {
-    width: 88px;
-    height: 2px;
-    margin: 40px 0 32px;
-    background: var(--gradient);
-    transform-origin: left;
-  }
-  .lede {
-    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
-    line-height: 1.6;
-    max-width: 31em;
-    color: #C3CCDD;
-  }
-  .lede + .lede { margin-top: 0.85em; }
-  .hero-cta { margin-top: 36px; }
-
-  /* Alternating bands and soft brand glows, to break the page into distinct sections */
-  section.block.band { background: var(--bg-band); border-top-color: transparent; }
-  section.band + section, section + section.band { border-top-color: transparent; }
-  /* Stronger brand glows, in the style of the game background: violet and cyan pools of light */
-  .hero { background:
-      radial-gradient(ellipse 45% 60% at 82% 38%, rgba(146, 1, 203, 0.26), transparent 70%),
-      radial-gradient(ellipse 40% 50% at 0% 100%, rgba(52, 237, 243, 0.10), transparent 70%); }
-  #services { background:
-      radial-gradient(ellipse 50% 45% at 100% 0%, rgba(52, 237, 243, 0.14), transparent 70%),
-      radial-gradient(ellipse 45% 50% at 0% 100%, rgba(146, 1, 203, 0.16), transparent 70%),
-      var(--bg-band); }
-  #about { background:
-      radial-gradient(ellipse 42% 70% at 86% 45%, rgba(247, 21, 171, 0.14), transparent 70%),
-      radial-gradient(ellipse 45% 65% at 0% 100%, rgba(52, 237, 243, 0.10), transparent 70%); }
-  #how { background:
-      radial-gradient(ellipse 45% 60% at 100% 50%, rgba(146, 1, 203, 0.14), transparent 70%),
-      var(--bg-band); }
-  .cta-block { background:
-      radial-gradient(ellipse 50% 60% at 50% 30%, rgba(52, 237, 243, 0.08), transparent 70%); }
-
-  /* Sections */
-  section.block { padding: 96px 0; border-top: 1px solid var(--line); }
-  .block-grid {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 48px;
-  }
-  .label {
-    font-family: var(--heading);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--grey);
-    padding-top: 6px;
-  }
-  .label b { color: var(--text); font-weight: 600; margin-right: 10px; }
-  h2 {
-    font-family: var(--heading);
-    font-weight: 600;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    margin-bottom: 40px;
-    max-width: 22ch;
-  }
-
-  /* Where I can help */
-  .pains { list-style: none; }
-  .pains li {
-    position: relative;
-    padding: 22px 0 22px 44px;
-    border-bottom: 1px solid var(--line);
-    font-size: 1.15rem;
-    line-height: 1.5;
-  }
-  .pains li:first-child { border-top: 1px solid var(--line); }
-  .pains li::before {
-    content: counter(pain, decimal-leading-zero);
-    counter-increment: pain;
-    position: absolute;
-    left: 0;
-    top: 26px;
-    font-family: var(--heading);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--grey);
-    transition: color 0.25s ease;
-  }
-  .pains { counter-reset: pain; }
-  .pains li:hover::before { color: var(--cyan); }
-
-  /* What I do */
-  .services {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .service {
-    background: var(--bg);
-    padding: 32px 28px 36px;
-    transition: background 0.3s ease;
-  }
-  .service:hover { background: var(--bg-raised); }
-  .service::before {
-    content: "";
-    display: block;
-    width: 32px;
-    height: 2px;
-    margin-bottom: 22px;
-    background: var(--accent, var(--cyan));
-    transition: width 0.35s ease;
-  }
-  .service:hover::before { width: 56px; }
-  .service h3 {
-    font-family: var(--heading);
-    font-weight: 600;
-    font-size: 1.15rem;
-    line-height: 1.3;
-    margin-bottom: 10px;
-  }
-  .service p { color: var(--grey); font-size: 1rem; }
-  .service:nth-child(1) { --accent: var(--cyan); }
-  .service:nth-child(2) { --accent: var(--cerise); }
-  .service:nth-child(3) { --accent: var(--orange); }
-  .service:nth-child(4) { --accent: var(--violet); }
-  .service:nth-child(5) { --accent: var(--lime); grid-column: 1 / -1; }
-
-  /* Who am I */
-  .bio {
-    display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: 48px;
-    align-items: start;
-  }
-  .bio p { font-size: 1.2rem; line-height: 1.7; max-width: 42em; }
-  .bio p + p { margin-top: 1.2em; }
-  .bio-photo { display: block; }
-  .bio-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-    box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(0, 0, 0, 0.45);
-  }
-
-  /* What I do: project cards */
-  .block-grid.stacked { grid-template-columns: 1fr; gap: 0; }
-  .block-grid.stacked .label { margin-bottom: 14px; padding-top: 0; }
-  .block-grid.stacked h2 { max-width: none; margin-bottom: 32px; }
-  .projects {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .project {
-    background: var(--bg);
-    padding: 30px 28px 28px;
-    display: flex;
-    flex-direction: column;
-    transition: background 0.3s ease;
-  }
-  .project:hover { background: var(--bg-raised); }
-  .project::before {
-    content: "";
-    display: block;
-    width: 32px;
-    height: 2px;
-    margin-bottom: 20px;
-    background: var(--accent, var(--cyan));
-    transition: width 0.35s ease;
-  }
-  .project:hover::before { width: 56px; }
-  .project:nth-child(1) { --accent: var(--cyan); }
-  .project:nth-child(2) { --accent: var(--cerise); }
-  .project:nth-child(3) { --accent: var(--orange); }
-  .project:nth-child(4) { --accent: var(--lime); }
-  .project-problem { color: var(--grey); font-size: 0.98rem; line-height: 1.55; margin-bottom: 14px; }
-  .project h3 {
-    font-family: var(--heading);
-    font-weight: 600;
-    font-size: 1.2rem;
-    line-height: 1.3;
-    margin-bottom: 14px;
-  }
-  .project ul { list-style: none; display: grid; gap: 8px; margin-bottom: 22px; }
-  .project li { position: relative; padding-left: 20px; font-size: 0.98rem; line-height: 1.5; }
-  .project li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.62em;
-    width: 8px;
-    height: 2px;
-    background: var(--accent, var(--cyan));
-  }
-  .projects-more { grid-column: 1 / -1; color: var(--grey); font-size: 0.98rem; margin-top: 24px; }
-  .projects-more a { color: var(--text); text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 3px; }
-  .projects-more a:hover { color: var(--cyan); }
-  .project-terms {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    color: var(--grey);
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-  }
-
-  /* How it works */
-  .steps { list-style: none; counter-reset: step; display: grid; gap: 0; }
-  .steps li {
-    position: relative;
-    padding: 26px 0 26px 64px;
-    border-bottom: 1px solid var(--line);
-    counter-increment: step;
-  }
-  .steps li:first-child { border-top: 1px solid var(--line); }
-  .steps li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 24px;
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--cyan);
-    border-radius: 50%;
-    font-family: var(--heading);
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--cyan);
-  }
-  .steps h3 {
-    font-family: var(--heading);
-    font-weight: 600;
-    font-size: 1.15rem;
-    line-height: 1.3;
-    margin-bottom: 6px;
-  }
-  .steps p { color: var(--grey); font-size: 1rem; max-width: 48em; }
-  .steps-note { margin-top: 28px; color: var(--grey); font-size: 0.95rem; }
-
-  /* Case studies (placeholder) */
-  .cases { display: grid; gap: 24px; }
-  .case {
-    border: 1px dashed #2C3560;
-    border-radius: 6px;
-    padding: 32px 28px;
-  }
-  .case-tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--orange);
-    border: 1px solid currentColor;
-    border-radius: 3px;
-    padding: 3px 8px;
-    margin-bottom: 16px;
-  }
-  .case h3 {
-    font-family: var(--heading);
-    font-weight: 600;
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-  }
-  .case p { color: var(--grey); font-size: 1rem; }
-
-  /* CTA */
-  .cta-block { padding: 112px 0 104px; border-top: 1px solid var(--line); text-align: center; }
-  /* The CTA sits in its own panel with a thin brand-gradient edge, so the page ends on something with weight */
-  .cta-panel {
-    position: relative;
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 72px 56px 56px;
-    border-radius: 14px;
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(146, 1, 203, 0.34), transparent 70%),
-      var(--bg-band);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 120px rgba(146, 1, 203, 0.18);
-  }
-  .cta-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(120deg, var(--violet), var(--cyan), var(--cerise));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.7;
-    pointer-events: none;
-  }
-  .cta-block h2 { margin: 0 auto 20px; max-width: 20ch; }
-  .cta-block p { color: var(--grey); max-width: 32em; margin: 0 auto 40px; }
-  .cta-block p:has(+ .cta-aside) { margin-bottom: 16px; }
-  .cta-block .cta-aside { font-size: 0.92rem; max-width: 36em; }
-  .button {
-    display: inline-block;
-    padding: 15px 34px;
-    border: 1px solid var(--cyan);
-    border-radius: 4px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .button:focus-visible { background: var(--cyan); color: var(--bg); }
-  .button-primary { background: var(--cyan); color: var(--bg); }
-  .button-primary:focus-visible { background: #7FF4F7; border-color: #7FF4F7; }
-  @media (hover: hover) {
-    .button:hover { background: var(--cyan); color: var(--bg); }
-    .button-primary:hover { background: #7FF4F7; border-color: #7FF4F7; }
-  }
-  .cta-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
-  @media (max-width: 480px) {
-    .cta-buttons { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
-    .cta-buttons .button { text-align: center; }
-  }
-  a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 2px; }
-  .cta-rule { width: 60px; height: 2px; margin: 36px auto 24px; background: var(--gradient); border: 0; }
-  .cta-block .cta-links { margin: 0 auto; font-size: 0.95rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; }
-  .cta-links a { color: var(--grey); text-decoration: none; transition: color 0.2s ease; }
-  .cta-links a:hover { color: var(--cyan); }
-
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 28px 0 max(28px, env(safe-area-inset-bottom));
-    color: var(--grey);
-    font-size: 0.85rem;
-  }
-  footer .cats, footer .footer-link { text-decoration: none; transition: color 0.3s ease; }
-  footer .cats:hover, footer .cats:focus-visible, footer .footer-link:hover { color: var(--cyan); }
-  footer .legal { flex-basis: 100%; font-size: 0.78rem; margin-top: 4px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  /* Motion: only when JS is on and the visitor hasn't asked for less */
-  @media (prefers-reduced-motion: no-preference) {
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1);
-      transition-delay: var(--delay, 0s);
-    }
-    .js .reveal.in { opacity: 1; transform: none; }
-    .js .hero-mark { opacity: 0; transform: translateX(32px); transition: opacity 1.6s ease 0.2s, transform 1.8s cubic-bezier(.2,.7,.2,1) 0.2s; }
-    .js .hero-mark.in { opacity: 1; transform: none; }
-    .js .hero-rule { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1) 0.5s; }
-    .js .hero-rule.in { transform: scaleX(1); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition: none !important; }
-  }
-
-  /* Mid-size screens: keep the mark clear of the lede */
-  @media (max-width: 1180px) {
-    .hero-mark { left: 76%; }
-  }
-
-  @media (max-width: 1000px) {
-    .bio { grid-template-columns: 1fr; gap: 32px; }
-    .bio-photo { order: -1; max-width: 220px; }
-  }
-
-  /* Small screens */
-  @media (max-width: 820px) {
-    .block-grid { grid-template-columns: 1fr; gap: 20px; }
-    section.block { padding: 72px 0; }
-    .services { grid-template-columns: 1fr; }
-    .projects { grid-template-columns: 1fr; }
-    .hero { min-height: auto; padding: 88px 0 72px; }
-    /* Phones: the cat sits behind the text as a large watermark, bleeding off
-       the right edge, faded enough that the words stay easy to read */
-    .hero { padding-top: 96px; overflow: clip; }
-    .hero-mark { top: 50%; bottom: auto; left: auto; right: -96px; height: 440px; transform: translateY(-50%); opacity: 0.32; pointer-events: none; }
-    .js .hero-mark, .js .hero-mark.in { transform: translateY(-50%); }
-    .js .hero-mark.in { opacity: 0.32; }
-    .hero { background:
-        radial-gradient(ellipse 70% 45% at 90% 50%, rgba(146, 1, 203, 0.22), transparent 70%),
-        radial-gradient(ellipse 60% 30% at 0% 90%, rgba(52, 237, 243, 0.08), transparent 70%); }
-    .pains li { font-size: 1.05rem; padding-left: 36px; }
-    .steps li { padding-left: 52px; }
-    .steps li::before { width: 32px; height: 32px; font-size: 0.85rem; }
-    .cta-block { padding: 72px 0 72px; }
-    .cta-panel { padding: 48px 22px 40px; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -629,7 +190,7 @@
       <h2 class="reveal">Does any of this sound familiar?</h2>
       <div class="projects">
           <article class="project reveal">
-            <p class="project-problem">Operations are outpacing process, the same bottlenecks keep coming back, and too much of how the company runs lives in your head.</p>
+            <p class="project-problem">Nothing moves without you. Decisions wait, approvals queue, and the week goes on keeping the company running rather than building it.</p>
             <h3>Operational foundations</h3>
             <ul>
               <li>Finance, systems and reporting that give you a clear view of the business</li>
@@ -638,9 +199,41 @@
               <li>A hiring plan and process for the next stage</li>
             </ul>
             <p class="project-terms">Typically 6 to 10 weeks · fixed fee</p>
+            <details id="operational-foundations">
+              <summary>How it runs and what isn't covered</summary>
+              <div class="card-detail">
+                <button class="card-close" type="button">Close</button>
+                <p class="card-detail-title">Operational foundations</p>
+                <p class="card-detail-problem">Nothing moves without you. Decisions wait, approvals queue, and the week goes on keeping the company running rather than building it.</p>
+                <div class="card-detail-cols">
+                  <div>
+                    <h4>What you get</h4>
+                     <ul class="card-gets">
+                       <li>Finance, systems and reporting that give you a clear view of the business</li>
+                       <li>Governance that works: board packs, decision rights and a regular operating rhythm</li>
+                       <li>Bottlenecks found and removed, from project delivery to decision-making</li>
+                       <li>A hiring plan and process for the next stage</li>
+                     </ul>
+                    <p class="card-terms">Typically 6 to 10 weeks · fixed fee</p>
+                  </div>
+                  <div>
+                    <h4>How it runs</h4>
+                       <ol class="card-stages">
+                       <li><b>Weeks 1 to 2: see the whole picture</b><span>Interviews, a look at your systems, and a written view of what is in the way.</span></li>
+                       <li><b>Weeks 3 to 7: build</b><span>Finance view, governance rhythm, process fixes and hiring plan, built with your team.</span></li>
+                       <li><b>Weeks 8 to 10: embed and hand over</b><span>Each piece has an owner inside the company and the routines run without me.</span></li>
+                       </ol>
+                  </div>
+                  <div>
+                    <p class="card-note"><b>What I need from you:</b> A named decision-maker, early access to your systems, and a few hours a week from the team.</p>
+                    <p class="card-note"><b>Not included:</b> Statutory accounts, bookkeeping, product development, recruitment search and HR casework.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
           </article>
           <article class="project reveal" style="--delay:.08s">
-            <p class="project-problem">A raise or diligence process is looming, and the science is ahead of the story investors need.</p>
+            <p class="project-problem">An investor asks for the data room and your stomach drops. The model is a spreadsheet you would rather not open in front of them.</p>
             <h3>Investor readiness</h3>
             <ul>
               <li>A financial model investors can interrogate</li>
@@ -648,9 +241,85 @@
               <li>The roadmap and commercial story, with your IP framed as something an investor can underwrite</li>
             </ul>
             <p class="project-terms">Typically 4 to 6 weeks · fixed fee</p>
+            <details id="investor-readiness">
+              <summary>How it runs and what isn't covered</summary>
+              <div class="card-detail">
+                <button class="card-close" type="button">Close</button>
+                <p class="card-detail-title">Investor readiness</p>
+                <p class="card-detail-problem">An investor asks for the data room and your stomach drops. The model is a spreadsheet you would rather not open in front of them.</p>
+                <div class="card-detail-cols">
+                  <div>
+                    <h4>What you get</h4>
+                     <ul class="card-gets">
+                       <li>A financial model investors can interrogate</li>
+                       <li>A data room that stands up to diligence</li>
+                       <li>The roadmap and commercial story, with your IP framed as something an investor can underwrite</li>
+                     </ul>
+                    <p class="card-terms">Typically 4 to 6 weeks · fixed fee</p>
+                  </div>
+                  <div>
+                    <h4>How it runs</h4>
+                       <ol class="card-stages">
+                       <li><b>Week 1: audit</b><span>What you have, what investors expect, and the gap between them.</span></li>
+                       <li><b>Weeks 2 to 4: build</b><span>Model, data room and story, in the order that matters if timings slip.</span></li>
+                       <li><b>Weeks 5 to 6: pressure test</b><span>A dry run of the questions investors will ask, then we fix what falls over.</span></li>
+                       </ol>
+                  </div>
+                  <div>
+                    <p class="card-note"><b>What I need from you:</b> Your model, contracts, cap table and IP documents, and a founder who can decide.</p>
+                    <p class="card-note"><b>Not included:</b> Investor introductions, and legal, tax or valuation advice.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
           </article>
           <article class="project reveal">
-            <p class="project-problem">You're deciding whether a grant is worth chasing when cash is already tight.</p>
+            <p class="project-problem">You have a plan. What you do not have is the route to it: who owns what, by when, and what it costs to get there.</p>
+            <h3>Strategy and execution</h3>
+            <ul>
+              <li>A strategic plan with clear priorities and owners</li>
+              <li>The route to it: who does what, by when, and what it costs</li>
+              <li>A runway plan, with costs and funding lined up to reach the next milestone</li>
+              <li>A plan for putting new funding to work after a raise</li>
+              <li>Founding strategy and operating setup for new ventures and spinouts</li>
+            </ul>
+            <p class="project-terms">Typically 3 to 6 weeks, often starting with a strategy workshop · fixed fee</p>
+            <details id="strategy-and-execution">
+              <summary>How it runs and what isn't covered</summary>
+              <div class="card-detail">
+                <button class="card-close" type="button">Close</button>
+                <p class="card-detail-title">Strategy and execution</p>
+                <p class="card-detail-problem">You have a plan. What you do not have is the route to it: who owns what, by when, and what it costs to get there.</p>
+                <div class="card-detail-cols">
+                  <div>
+                    <h4>What you get</h4>
+                     <ul class="card-gets">
+                       <li>A strategic plan with clear priorities and owners</li>
+              <li>The route to it: who does what, by when, and what it costs</li>
+                       <li>A runway plan, with costs and funding lined up to reach the next milestone</li>
+                       <li>A plan for putting new funding to work after a raise</li>
+                       <li>Founding strategy and operating setup for new ventures and spinouts</li>
+                     </ul>
+                    <p class="card-terms">Typically 3 to 6 weeks, often starting with a strategy workshop · fixed fee</p>
+                  </div>
+                  <div>
+                    <h4>How it runs</h4>
+                       <ol class="card-stages">
+                       <li><b>Week 1: the workshop</b><span>A session with the founders and whoever owns outcomes. Disagreements surface here.</span></li>
+                       <li><b>Weeks 2 to 4: build the plan</b><span>Priorities, owners, milestones and the runway behind them.</span></li>
+                       <li><b>Weeks 5 to 6: land it</b><span>The plan reaches the board and the team, with the routine to review it.</span></li>
+                       </ol>
+                  </div>
+                  <div>
+                    <p class="card-note"><b>What I need from you:</b> The founders in the room, your current numbers, and a willingness to drop things.</p>
+                    <p class="card-note"><b>Not included:</b> Market research, the technical roadmap, and running delivery afterwards.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+          <article class="project reveal" style="--delay:.08s">
+            <p class="project-problem">Another competition closes in three weeks. The last one ate a month and went nowhere, and nobody can say whether this one is worth chasing.</p>
             <h3>Grant funding</h3>
             <ul>
               <li>A clear go or no-go on the grants worth your time</li>
@@ -658,17 +327,38 @@
               <li>A pipeline of future calls, so funding isn't a scramble every time</li>
             </ul>
             <p class="project-terms">Per bid, or as an ongoing pipeline · fixed fee</p>
-          </article>
-          <article class="project reveal" style="--delay:.08s">
-            <p class="project-problem">You need a plan the whole team can work to, and the runway to deliver it.</p>
-            <h3>Strategy and planning</h3>
-            <ul>
-              <li>A strategic plan with clear priorities and owners</li>
-              <li>A runway plan, with costs and funding lined up to reach the next milestone</li>
-              <li>A plan for putting new funding to work after a raise</li>
-              <li>Founding strategy and operating setup for new ventures and spinouts</li>
-            </ul>
-            <p class="project-terms">Typically 3 to 6 weeks, often starting with a strategy workshop · fixed fee</p>
+            <details id="grant-funding">
+              <summary>How it runs and what isn't covered</summary>
+              <div class="card-detail">
+                <button class="card-close" type="button">Close</button>
+                <p class="card-detail-title">Grant funding</p>
+                <p class="card-detail-problem">Another competition closes in three weeks. The last one ate a month and went nowhere, and nobody can say whether this one is worth chasing.</p>
+                <div class="card-detail-cols">
+                  <div>
+                    <h4>What you get</h4>
+                     <ul class="card-gets">
+                       <li>A clear go or no-go on the grants worth your time</li>
+                       <li>Bids written or reviewed, with the budget and project plan to back them up</li>
+                       <li>A pipeline of future calls, so funding isn't a scramble every time</li>
+                     </ul>
+                    <p class="card-terms">Per bid, or as an ongoing pipeline · fixed fee</p>
+                  </div>
+                  <div>
+                    <h4>How it runs</h4>
+                       <ol class="card-stages">
+                       <li><b>Go or no-go</b><span>The competition against what you are building, your timing and capacity. Sometimes the answer is to skip it.</span></li>
+                       <li><b>Shape the bid</b><span>Work packages, partners and budget, before anyone writes prose.</span></li>
+                       <li><b>Write or review</b><span>I draft the operational and commercial sections, or sharpen yours.</span></li>
+                       <li><b>Plan the next one</b><span>Optional: what is coming up, and what to prepare.</span></li>
+                       </ol>
+                  </div>
+                  <div>
+                    <p class="card-note"><b>What I need from you:</b> Your technical lead's time, the company numbers, and partners agreed early.</p>
+                    <p class="card-note"><b>Not included:</b> The science itself, partner legal agreements, and post-award reporting.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
           </article>
       </div>
       <p class="projects-more reveal">Something else that needs a senior pair of hands? <a href="#contact">Get in touch.</a></p>
@@ -718,7 +408,45 @@
     </div>
   </section>
 
-  <!-- 5. CTA -->
+  <!-- 5. FAQs -->
+  <section class="block band" id="faq">
+    <div class="wrap block-grid stacked">
+      <p class="label reveal"><b>04</b>Questions</p>
+      <h2 class="reveal">Questions I get asked</h2>
+      <div class="faq reveal">
+          <details>
+            <summary>How does a project usually start?</summary>
+            <p>With a free 30-minute call. If the problem is clear we scope a project from there. If it is not, I run a short fixed-scope review first, so we are not guessing.</p>
+          </details>
+          <details>
+            <summary>What does it cost?</summary>
+            <p>Every engagement is a fixed fee, agreed up front before any work starts. The fee depends on the scope, and I would rather scope it properly on a call than quote a range that turns out to be wrong.</p>
+          </details>
+          <details>
+            <summary>Are we deep tech enough?</summary>
+            <p>Almost certainly. If you are building technology that solves a real problem, you are the kind of company I work with. Most of my work is with science-led companies in quantum, robotics, life sciences and defence, but the operational problems are the same wherever the technology came from: the science is ahead of the commercial story, cash is tight, and everything runs through the founders.</p>
+          </details>
+          <details>
+            <summary>Do we need a COO, a chief of staff, or a founder's associate?</summary>
+            <p>It depends on what is missing. A COO owns how the company runs and makes the operating decisions. A chief of staff works to you, carries your priorities across the team and keeps things moving. A founder's associate is usually an early-career hire who takes work off your plate without owning it. Most companies at pre-seed and seed need none of them permanently. They need the foundations built once, which is the project work above, and then someone embedded a day a week only if the company keeps outgrowing its process. I will tell you which one you actually need on the call, including when the answer is none of them.</p>
+          </details>
+          <details>
+            <summary>Where are you based, and do you travel?</summary>
+            <p>Bristol, working with UK teams remotely. I travel for workshops, on-site reviews and anything that works better in a room.</p>
+          </details>
+          <details>
+            <summary>How quickly can you start?</summary>
+            <p>Usually within a few weeks, depending on what is already running. If something is time-critical, such as a grant deadline or a raise in progress, say so on the call and I will tell you honestly whether I can take it on.</p>
+          </details>
+          <details>
+            <summary>What size of company do you work with?</summary>
+            <p>Deep tech companies from pre-incorporation to Series A, typically between two and thirty people. Below that there is often not enough to organise; above it you are usually hiring permanently.</p>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CTA -->
   <section class="cta-block" id="contact">
     <div class="wrap">
       <div class="cta-panel">
@@ -748,6 +476,44 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Card detail opens over its own card, so the page never shifts. Only one
+  // at a time, and the arrow closes it.
+  (function () {
+    var cards = [].slice.call(document.querySelectorAll('.project details'));
+    cards.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        cards.forEach(function (other) { if (other !== d) other.open = false; });
+        var panel = d.querySelector('.card-detail');
+        if (panel) panel.scrollTop = 0;
+      });
+      var close = d.querySelector('.card-close');
+      if (close) close.addEventListener('click', function () {
+        d.open = false;
+        d.querySelector('summary').focus();
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      cards.forEach(function (d) { if (d.open) { d.open = false; } });
+    });
+  })();
+
+  // A link like bigcatops.co.uk/#investor-readiness opens that card
+  (function () {
+    function openFromHash() {
+      var id = location.hash.slice(1);
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        el.scrollIntoView({ block: 'center' });
+      }
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  })();
   (function () {
     var els = document.querySelectorAll('.reveal, .reveal-rule, .reveal-mark');
     if (!('IntersectionObserver' in window)) {
